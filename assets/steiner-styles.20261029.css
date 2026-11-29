@@ -647,7 +647,7 @@ font-family: var(--font-mono);
 .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 720px) {
-body { font-size: 15.5px; }
+body { font-size: 16px; }
 .section { padding: 68px 0; }
 .hero-copy > *, .hero-art { opacity: 1; transform: none; animation: none; }
 .hero { padding: 130px 0 110px; }

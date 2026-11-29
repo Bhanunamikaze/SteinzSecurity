@@ -9,6 +9,6 @@
   <circle cx="135" cy="130" r="63" fill="none" stroke="url(#mark)" stroke-width="17"/>
   <text x="230" y="150" fill="white" font-family="Arial, sans-serif" font-size="62" font-weight="700">Steinz Security</text>
   <text x="82" y="340" fill="white" font-family="Arial, sans-serif" font-size="79" font-weight="700">Security you can prove.</text>
-  <text x="85" y="420" fill="#c9c1da" font-family="Arial, sans-serif" font-size="31">AI penetration testing  •  Detection validation</text>
+  <text x="85" y="420" fill="#c9c1da" font-family="Arial, sans-serif" font-size="31">AI penetration testing  •  Exploit proof  •  Fix retesting</text>
   <rect x="85" y="506" width="1030" height="3" fill="url(#mark)"/>
 </svg>

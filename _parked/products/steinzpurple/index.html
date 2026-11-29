@@ -1,0 +1,517 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SteinzPurple | Detection Validation &amp; Retest Proof</title>
+<meta name="description" content="Closed-loop purple-team validation: plan ATT&amp;CK-mapped tests, gather SIEM/EDR evidence, ticket the gaps, and prove every fix with a retest.">
+<link rel="canonical" href="https://www.steinzsecurity.com/products/steinzpurple/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#120d1f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steinz Security">
+<meta property="og:url" content="https://www.steinzsecurity.com/products/steinzpurple/">
+<meta property="og:title" content="SteinzPurple | Closed-loop purple-team validation">
+<meta property="og:description" content="Plan ATT&amp;CK-mapped tests, collect SIEM/EDR evidence, ticket the gaps, and prove every fix with a retest.">
+<meta property="og:image" content="https://www.steinzsecurity.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Steinz Security | Security you can prove">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SteinzPurple | Closed-loop purple-team validation">
+<meta name="twitter:description" content="Plan ATT&amp;CK-mapped tests, collect SIEM/EDR evidence, ticket the gaps, and prove every fix with a retest.">
+<meta name="twitter:image" content="https://www.steinzsecurity.com/assets/og-image.png">
+<link rel="stylesheet" href="../../assets/purple-fonts.20261029.css" media="print" onload="this.onload=null;requestAnimationFrame(()=>requestAnimationFrame(()=>this.media='all'))">
+<noscript><link rel="stylesheet" href="../../assets/purple-fonts.20261029.css"></noscript>
+<!-- shared-styles:start -->
+<style data-critical-styles="b90331fe66b8">:root{--ink:#120d1f;--ink-2:#1a1330;--ink-3:#251a42;--paper:#f7f6fc;--card:#ffffff;--line:#e8e4f4;--line-dark:rgba(255,255,255,0.10);--text:#241e36;--muted:#6a6283;--muted-dark:#a89fc7;--violet:#7b5bff;--violet-deep:#5a38e8;--violet-soft:#efeaff;--red:#ff5d5d;--blue:#4fa5ff;--ok:#2ebd85;--font-display:"Bricolage Grotesque","Instrument Sans",sans-serif;--font-body:"Instrument Sans",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;--r-card:18px;--r-pill:999px;--maxw:1140px;--shadow:0 1px 2px rgba(18,13,31,0.05),0 12px 32px -12px rgba(18,13,31,0.12);--shadow-lift:0 2px 4px rgba(18,13,31,0.06),0 24px 48px -16px rgba(90,56,232,0.22)}*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:hidden;max-width:100%}body{margin:0;font-family:var(--font-body);font-size:16.5px;line-height:1.6;color:var(--text);background:var(--ink);-webkit-font-smoothing:antialiased}a{color:var(--violet-deep);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}h1,h2,h3{font-family:var(--font-display);margin:0}h1,h2,h3,.display,.h2,.h3{overflow-wrap:break-word}.display{font-size:clamp(2.6rem,5.4vw,4.1rem);line-height:1.04;font-weight:700;letter-spacing:-0.025em}.h2{font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.12;font-weight:650;letter-spacing:-0.02em}.eyebrow{font-family:var(--font-mono);font-size:0.74rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--violet-deep);display:inline-flex;align-items:center;gap:10px;margin:0 0 16px}.eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--violet),var(--blue))}.lede{font-size:clamp(1.05rem,1.6vw,1.22rem);line-height:1.6;color:var(--muted);max-width:60ch}.on-ink .lede{color:var(--muted-dark)}.mono{font-family:var(--font-mono)}.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-weight:600;font-size:0.95rem;padding:13px 26px;border-radius:var(--r-pill);border:1px solid transparent;cursor:pointer;text-decoration:none!important;transition:transform 0.18s ease,box-shadow 0.18s ease,background 0.18s ease}.btn-primary{color:#fff;background:linear-gradient(120deg,var(--violet) 0%,var(--violet-deep) 100%);box-shadow:0 8px 24px -8px rgba(123,91,255,0.55)}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px -10px rgba(123,91,255,0.65)}.btn-ghost{color:var(--text);background:transparent;border-color:var(--line)}.btn-ghost:hover{background:#fff;transform:translateY(-2px);box-shadow:var(--shadow)}.on-ink .btn-ghost{color:#fff;border-color:var(--line-dark)}.on-ink .btn-ghost:hover{background:rgba(255,255,255,0.07);box-shadow:none}.arrow{transition:transform 0.18s ease}.btn:hover .arrow,.card-link:hover .arrow{transform:translateX(4px)}.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background 0.25s ease,border-color 0.25s ease;border-bottom:1px solid transparent;transform:translateZ(0)}.nav.scrolled{background:rgba(18,13,31,0.94);border-bottom-color:var(--line-dark)}.nav-inner{max-width:var(--maxw);margin:0 auto;padding:16px 28px;display:flex;align-items:center;gap:32px}.logo{font-family:var(--font-display);font-weight:700;font-size:1.22rem;letter-spacing:-0.02em;color:#fff!important;text-decoration:none!important;display:inline-flex;flex-direction:column;line-height:1;gap:5px}.logo span em{font-style:normal;color:var(--muted-dark);font-weight:500}.logo i{display:block;height:3px;width:100%;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--violet) 50%,var(--blue))}.nav-links{display:flex;align-items:center;gap:8px;margin-left:auto}.nav-links a{color:rgba(255,255,255,0.78);text-decoration:none!important;font-size:0.93rem;font-weight:500;padding:8px 14px;border-radius:var(--r-pill);transition:color 0.15s ease,background 0.15s ease}.nav-links a:hover{color:#fff;background:rgba(255,255,255,0.08)}.nav-links a.dot-purple::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px}.nav-links a.dot-purple::before{background:var(--violet)}.nav-cta{margin-left:10px;padding:10px 20px!important}.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line-dark);border-radius:10px;padding:8px 10px;color:#fff;cursor:pointer;font-family:var(--font-mono);font-size:0.8rem}.hero{position:relative;color:#fff;padding:158px 0 140px;overflow:hidden;background:radial-gradient(900px 480px at 12% -10%,rgba(255,93,93,0.16),transparent 60%),radial-gradient(900px 520px at 92% 8%,rgba(79,165,255,0.15),transparent 60%),radial-gradient(1100px 700px at 50% 118%,rgba(123,91,255,0.28),transparent 62%),var(--ink)}.hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center}.hero .display{color:#fff}.hero .display .grad{background:linear-gradient(92deg,var(--red) 0%,var(--violet) 48%,var(--blue) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-badge{display:inline-flex;align-items:center;flex-wrap:wrap;row-gap:4px;max-width:100%;gap:10px;font-family:var(--font-mono);font-size:0.74rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted-dark);border:1px solid var(--line-dark);border-radius:var(--r-pill);padding:8px 16px;margin-bottom:26px}.hero-badge b{color:#fff;font-weight:600}.hero-badge .pulse{width:8px;height:8px;border-radius:50%;background:var(--violet);position:relative}.hero-badge .pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(123,91,255,0.55);animation:pulsering 2.4s infinite;will-change:transform,opacity}@keyframes pulsering{0%{transform:scale(1);opacity:0.55}70%,100%{transform:scale(3.75);opacity:0}}.hero p.lede{margin:22px 0 34px}.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}.hero-meta{margin-top:40px;display:flex;gap:26px;flex-wrap:wrap;font-family:var(--font-mono);font-size:0.78rem;color:var(--muted-dark)}.hero-meta span::before{content:"▸ ";color:var(--violet)}.hero-copy>*{opacity:0;transform:translateY(16px);animation:rise 0.7s cubic-bezier(0.2,0.7,0.2,1) forwards}.hero-copy>*:nth-child(2){animation-delay:0.08s}.hero-copy>*:nth-child(3){animation-delay:0.16s}.hero-copy>*:nth-child(4){animation-delay:0.24s}.hero-copy>*:nth-child(5){animation-delay:0.32s}.hero-art{opacity:0;animation:rise 0.9s 0.25s cubic-bezier(0.2,0.7,0.2,1) forwards}@keyframes rise{to{opacity:1;transform:none}}.sheet{position:relative;background:var(--paper);border-radius:36px 36px 0 0;margin-top:-44px;z-index:2}.section{padding:96px 0}main.sheet>.section,main.sheet>.section-tight{content-visibility:auto;contain-intrinsic-size:auto 900px}.section-head{max-width:720px;margin-bottom:52px}.section-head .lede{margin-top:14px}.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:30px 28px;box-shadow:var(--shadow);transition:transform 0.22s ease,box-shadow 0.22s ease}.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift)}.chip-icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.2rem;background:var(--violet-soft);color:var(--violet-deep)}.product-card{position:relative;display:flex;flex-direction:column;text-decoration:none!important;color:inherit;overflow:hidden}.product-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--red),var(--violet),var(--blue))}.flag{position:absolute;top:22px;right:22px;font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--violet-deep);background:var(--violet-soft);border-radius:var(--r-pill);padding:5px 12px}.panel{background:var(--ink-2);border:1px solid rgba(255,255,255,0.09);border-radius:var(--r-card);padding:22px;color:#e9e5f6;box-shadow:0 30px 60px -28px rgba(18,13,31,0.55);font-size:0.88rem}.panel-bar{display:flex;align-items:center;gap:8px;margin-bottom:16px}.panel-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.14)}.panel-bar .ttl{margin-left:8px;font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted-dark)}.panel-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border-radius:10px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.05)}.panel-row + .panel-row{margin-top:8px}.panel-row .l{display:flex;align-items:center;gap:10px;min-width:0}.panel-row .l b{font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.panel-row .mono{font-size:0.72rem;color:var(--muted-dark)}.tag{font-family:var(--font-mono);font-size:0.66rem;font-weight:600;letter-spacing:0.08em;padding:4px 10px;border-radius:var(--r-pill);white-space:nowrap}.tag.t-ok{background:rgba(46,189,133,0.16);color:#5fe0ae}.tag.t-miss{background:rgba(255,93,93,0.16);color:#ff9c9c}.reveal{opacity:0;transform:translateY(26px);transition:opacity 0.7s cubic-bezier(0.2,0.7,0.2,1),transform 0.7s cubic-bezier(0.2,0.7,0.2,1)}.reveal.in{opacity:1;transform:none}.reveal.d1{transition-delay:0.08s}@media (max-width:1020px){.hero-grid,.feature-row{grid-template-columns:1fr;gap:44px}.hero-grid>*,.feature-row>*{min-width:0}}@media (max-width:720px){body{font-size:15.5px}.section{padding:68px 0}.hero-copy>*,.hero-art{opacity:1;transform:none;animation:none}.hero{padding:130px 0 110px}.grid-3,.grid-2{grid-template-columns:1fr}.grid-3>*,.grid-2>*{min-width:0}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--ink-2);border-bottom:1px solid var(--line-dark);padding:14px 20px 22px;gap:4px}.nav-links.open{display:flex}.nav-links .nav-cta{margin:12px 0 0;justify-content:center}.menu-btn{display:block}.hero-meta{gap:14px}}@media (max-width:460px){.wrap{padding:0 20px}.display{font-size:clamp(2.15rem,10vw,2.6rem)}.h2{font-size:clamp(1.55rem,6.6vw,1.8rem)}.nav-inner{padding-left:18px;padding-right:18px}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.hero-copy>*,.hero-art{opacity:1;transform:none}}.hero-art{position:relative}.vmix{display:flex;gap:4px;height:8px;border-radius:99px;overflow:hidden;margin-top:16px}.vmix i{display:block;height:100%}.b-vio{background:var(--violet)}.b-miss{background:var(--red)}.b-ok{background:var(--ok)}.vmix-legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-family:var(--font-mono);font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted-dark);margin-top:8px}.float-chip{position:absolute;left:-18px;bottom:-24px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 18px;display:flex;flex-direction:column;gap:2px;box-shadow:0 26px 54px -20px rgba(18,13,31,0.55)}.float-chip .fc-k{font-family:var(--font-mono);font-size:0.58rem;letter-spacing:0.18em;color:var(--violet-deep)}.float-chip b{font-family:var(--font-display);font-size:0.97rem;letter-spacing:-0.01em}.float-chip b em{font-style:normal;color:#1e7d58}.float-chip .fc-t{font-size:0.72rem;color:var(--muted)}@keyframes meshflow{to{stroke-dashoffset:-24}}@media (max-width:1020px){.float-chip{position:static;margin-top:14px;width:max-content;max-width:100%}}.panel-row .l{flex:1 1 auto}:root{--dast:#ff8a3d;--dast-deep:#e86f1f;--dast-soft:#fff0e3}.btn-dast{color:#fff;background:linear-gradient(120deg,var(--dast),var(--dast-deep));box-shadow:0 8px 24px -8px rgba(232,111,31,0.5)}.btn-dast:hover{box-shadow:0 14px 32px -10px rgba(232,111,31,0.6)}.nav-links a.dot-dast::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--dast)}.chip-icon.dast{background:var(--dast-soft);color:var(--dast-deep)}.tag.t-mute{background:rgba(255,255,255,0.07);color:var(--muted-dark)}.product-card.is-dast::before{background:linear-gradient(90deg,var(--dast),#ffc688)}.flag.f-dast{color:var(--dast-deep);background:var(--dast-soft)}.scan-bar{position:relative;height:36px;border-radius:10px;overflow:hidden;background:rgba(255,138,61,0.1);border:1px solid rgba(255,138,61,0.28);display:flex;align-items:center;padding:0 14px;margin-bottom:12px}.scan-bar .sb-k{font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.12em;text-transform:uppercase;color:#ffb37e;position:relative;z-index:1}.scan-bar .sb-n{margin-left:auto;font-family:var(--font-display);font-weight:700;color:#fff;position:relative;z-index:1}.scan-bar::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,138,61,0.4),transparent);transform:translateX(-120%);animation:scanbeam 2.8s ease-in-out infinite;will-change:transform}@keyframes scanbeam{0%{transform:translateX(-120%)}55%,100%{transform:translateX(330%)}}.b-mut{background:rgba(255,255,255,0.16)}@media (max-width:720px){.float-chip{left:auto;right:10px;bottom:-18px;max-width:calc(100% - 20px)}}:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:4px}::selection{background:var(--violet);color:#fff}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}</style>
+<style>.hero-copy > *, .hero-art { opacity: 1; transform: none; animation: none; }</style>
+<link rel="stylesheet" href="../../assets/steiner-styles.20261029.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="../../assets/steiner-styles.20261029.css"></noscript>
+<!-- shared-styles:end -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%237B5BFF' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../../assets/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SteinzPurple","applicationCategory":"SecurityApplication","applicationSubCategory":"Breach and Attack Simulation","operatingSystem":"Web","url":"https://www.steinzsecurity.com/products/steinzpurple/","image":"https://www.steinzsecurity.com/assets/og-image.png","description":"Closed-loop purple-team validation: plan ATT&CK-mapped tests, gather SIEM/EDR evidence, ticket the gaps, and prove every fix with a retest.","provider":{"@type":"Organization","name":"Steinz Security Private Limited","url":"https://www.steinzsecurity.com/"}}</script>
+<link rel="describedby" href="/llms.txt" type="text/plain" title="AI-friendly website overview">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="../../"><span>Steinz<em>Security</em></span><i></i></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="navlinks">MENU</button>
+    <nav class="nav-links" id="navlinks" aria-label="Main">
+      <a class="dot-dast" href="../steiner/">Steiner</a>
+      <a class="dot-purple active" href="../steinzpurple/">SteinzPurple</a>
+      <a class="btn btn-primary nav-cta" href="#demo">Request a demo</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero on-ink">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="hero-badge"><span class="pulse"></span> <b>SteinzPurple</b>&nbsp;· Detection validation</span>
+      <h1 class="display">The validation loop, <span class="grad">closed.</span></h1>
+      <p class="lede">Most tools stop at simulation results. SteinzPurple plans ATT&amp;CK-mapped validation, executes or imports tests, collects SIEM/EDR evidence, scores every outcome, opens remediation work, and proves the fix with a retest.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#demo">Book a demo <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#loop">How the loop works</a>
+      </div>
+      <div class="hero-meta">
+        <span>ATT&amp;CK-mapped planning</span>
+        <span>Evidence on every test</span>
+        <span>Retest proof</span>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="panel" role="img" aria-label="Assessment panel showing per-tool detection outcomes and latency for one technique">
+        <div class="panel-bar"><i></i><i></i><i></i><span class="ttl">Assessment · T1003 Credential Dumping</span></div>
+        <div class="panel-row">
+          <span class="l"><b>SentinelOne</b><span class="mono">rule SO-CRED-114 · 38s</span></span>
+          <span class="lat"><i class="b-alert" style="width:26%"></i></span>
+          <span class="tag t-alert">ALERTED</span>
+        </div>
+        <div class="panel-row">
+          <span class="l"><b>Chronicle</b><span class="mono">UDM match · 2m 04s</span></span>
+          <span class="lat"><i class="b-vio" style="width:68%"></i></span>
+          <span class="tag t-vio">LOGGED CENTRALLY</span>
+        </div>
+        <div class="panel-row">
+          <span class="l"><b>Tanium</b><span class="mono">no signal in window</span></span>
+          <span class="lat"><i class="b-miss" style="width:100%;opacity:.45"></i></span>
+          <span class="tag t-miss">MISSED</span>
+        </div>
+        <div class="panel-row">
+          <span class="l"><b>auditd</b><span class="mono">execve trace · 4s</span></span>
+          <span class="lat"><i class="b-vio" style="width:8%"></i></span>
+          <span class="tag t-vio">LOGGED LOCALLY</span>
+        </div>
+        <div class="panel-row">
+          <span class="l"><b>Finding F-291</b><span class="mono">→ Ticket #482 · retest scheduled</span></span>
+          <span class="tag t-ok">OWNED</span>
+        </div>
+        <div class="vmix" aria-hidden="true"><i class="b-alert" style="flex:1"></i><i class="b-vio" style="flex:2"></i><i class="b-miss" style="flex:1"></i><i class="b-ok" style="flex:1"></i></div>
+        <div class="vmix-legend" aria-hidden="true"><span>1 alerted</span><span>2 logged</span><span>1 missed</span><span>1 owned</span></div>
+      </div>
+      <div class="float-chip" role="img" aria-label="Retest result: missed became alerted in 52 seconds, evidence attached">
+        <span class="fc-k">Retest proof</span>
+        <b>MISSED → <em>ALERTED</em></b>
+        <span class="fc-t">52s detection · evidence attached</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="sheet">
+
+  <!-- ============ THE LOOP ============ -->
+  <section class="section" id="loop">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow">The closed loop</p>
+        <h2 class="h2">Seven stages. Zero loose ends.</h2>
+        <p class="lede">Every test travels the full loop, and when the report says "fixed," there's a retest behind it.</p>
+      </div>
+      <div class="pipeline rich reveal" style="margin-bottom:48px">
+        <div class="step s1">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="5.6"/><circle cx="10" cy="10" r="1.9"/><path d="M10 1.6v2.6M10 15.8v2.6M1.6 10h2.6M15.8 10h2.6"/></svg></span>
+          <span class="k">01</span><div class="t">Plan</div>
+          <div class="d">ROE-gated, ATT&amp;CK-mapped campaigns</div>
+        </div>
+        <div class="step s2">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M11.6 2.4 5.4 11h4.2L8 17.6 14.6 9h-4.2l1.2-6.6z"/></svg></span>
+          <span class="k">02</span><div class="t">Execute</div>
+          <div class="d">Native agents, or import your logs</div>
+        </div>
+        <div class="step s3">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8.6" cy="8.6" r="5.2"/><path d="m12.6 12.6 4.6 4.6"/></svg></span>
+          <span class="k">03</span><div class="t">Evidence</div>
+          <div class="d">SIEM/EDR fanout, raw refs stored</div>
+        </div>
+        <div class="step s4">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2.8 13.6a7.2 7.2 0 0 1 14.4 0"/><path d="m10 13.6 3.6-4.6"/><circle cx="10" cy="13.6" r="1.3"/></svg></span>
+          <span class="k">04</span><div class="t">Score</div>
+          <div class="d">6 verdicts, per tool, per test</div>
+        </div>
+        <div class="step s5">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 8.6V4a1 1 0 0 1 1-1h4.6L17 11.4 11.4 17 3 8.6z"/><circle cx="6.6" cy="6.6" r="1.2"/></svg></span>
+          <span class="k">05</span><div class="t">Ticket</div>
+          <div class="d">Misses become owned work</div>
+        </div>
+        <div class="step s6">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M16.4 10A6.4 6.4 0 1 1 14 5"/><path d="M14.6 1.8v3.4h-3.4"/></svg></span>
+          <span class="k">06</span><div class="t">Retest</div>
+          <div class="d">Same test, re-run for proof</div>
+        </div>
+        <div class="step s7">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4.6 15.6V8.4M10 15.6V3.8M15.4 15.6v-5.2M2.4 18h15.2"/></svg></span>
+          <span class="k">07</span><div class="t">Report</div>
+          <div class="d">Heatmaps &amp; exec summaries</div>
+        </div>
+      </div>
+      <div class="stat-strip reveal d1" style="margin-top:56px">
+        <div class="stat"><div class="n">Plan</div><div class="d">scope and approve each validation campaign</div></div>
+        <div class="stat s-blue"><div class="n">6</div><div class="d">normalized verdicts, scored per security tool, per test</div></div>
+        <div class="stat s-red"><div class="n">Trace</div><div class="d">link outcomes to detection evidence and an audit trail</div></div>
+        <div class="stat"><div class="n">1</div><div class="d">governed system of record for your whole validation program</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURE ROWS ============ -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+
+      <div class="feature-row reveal">
+        <div>
+          <p class="eyebrow">01 · Plan</p>
+          <h2 class="h2">Authorized by design</h2>
+          <p>Validation work starts governed, not improvised. Build campaigns from an ATT&amp;CK-mapped catalog of actions and variants, scope them to approved targets, and gate execution behind rules of engagement.</p>
+          <ul class="check-list">
+            <li>ATT&amp;CK tactics, techniques, actions, and signed content packs</li>
+            <li>Rules of engagement, approvals, and execution windows</li>
+            <li>Target allowlists with egress and SSRF guards</li>
+            <li>One-click emergency stop across every running campaign</li>
+          </ul>
+        </div>
+        <div class="feature-art">
+          <div class="panel gov" role="img" aria-label="Governance console showing scoped techniques, active guardrails, granted approvals, and an armed emergency stop">
+            <div class="panel-bar"><i></i><i></i><i></i><span class="ttl">ROE · Q2 Validation Window</span></div>
+            <div class="gov-sec">
+              <span class="gov-lab">Techniques in scope</span>
+              <div class="gov-chips">
+                <span class="gchip">T1003</span><span class="gchip">T1059.001</span><span class="gchip">T1021.002</span><span class="gchip">T1567</span><span class="gchip more">+ 9 variants</span>
+              </div>
+            </div>
+            <div class="gov-sec">
+              <span class="gov-lab">Guardrails</span>
+              <div class="gov-toggles">
+                <div class="tgl on"><i></i>Egress guard</div>
+                <div class="tgl on"><i></i>SSRF guard</div>
+                <div class="tgl on"><i></i>Target allowlist</div>
+                <div class="tgl"><i></i>Off-hours runs</div>
+              </div>
+            </div>
+            <div class="gov-sec">
+              <span class="gov-lab">Approvals</span>
+              <div class="approvals">
+                <span class="appr"><i>MK</i>CISO <b>✓</b></span>
+                <span class="appr"><i>RD</i>SOC lead <b>✓</b></span>
+                <span class="appr pend"><i>JT</i>Platform <b>·</b></span>
+              </div>
+            </div>
+            <div class="estop">■ &nbsp;EMERGENCY STOP · ARMED · TENANT-WIDE</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-row flip reveal">
+        <div>
+          <p class="eyebrow">02 · Execute or import</p>
+          <h2 class="h2">Native agents, or your own logs</h2>
+          <p>Run tests safely through native agents with mTLS enrollment, signed and encrypted task envelopes, and automatic cleanup and rollback. Or skip agents entirely and import structured or manual execution logs from work you've already done.</p>
+          <ul class="check-list">
+            <li>Agent enrollment and approval with mTLS relay</li>
+            <li>Signed task envelopes, dispatch leases, and acknowledgements</li>
+            <li>Watchdog resilience tier: liveness checks and process respawn</li>
+            <li>Import-first assessments for manual purple-team exercises</li>
+          </ul>
+        </div>
+        <div class="feature-art">
+          <div class="panel" role="img" aria-label="Agent mesh diagram: a central relay dispatches signed task envelopes over mTLS to enrolled agents, with one import-first node for manual logs">
+            <div class="panel-bar"><i></i><i></i><i></i><span class="ttl">Agents · Campaign Dispatch</span></div>
+            <svg class="mesh" viewBox="0 0 460 316" aria-hidden="true">
+              <defs>
+                <linearGradient id="relayGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ff5d5d"/><stop offset=".5" stop-color="#7b5bff"/><stop offset="1" stop-color="#4fa5ff"/>
+                </linearGradient>
+              </defs>
+              <line class="mlink" x1="230" y1="148" x2="92" y2="62"/>
+              <line class="mlink" x1="230" y1="148" x2="368" y2="62"/>
+              <line class="mlink" x1="230" y1="148" x2="92" y2="240"/>
+              <line class="mlink soft" x1="230" y1="148" x2="368" y2="240"/>
+              <text class="mtls" x="138" y="92">mTLS</text>
+              <text class="mtls" x="296" y="92">mTLS</text>
+              <text class="mtls" x="134" y="214">mTLS</text>
+              <text class="mtls" x="292" y="214">API</text>
+
+              <circle class="relay-ring" cx="230" cy="148" r="33"/>
+              <text class="relay-t" x="230" y="146" text-anchor="middle">RELAY</text>
+              <text class="mmeta" x="230" y="159" text-anchor="middle">signed envelopes</text>
+
+              <g>
+                <rect class="mnode" x="30" y="32" width="126" height="56" rx="12"/>
+                <circle class="mdot-ok" cx="142" cy="46" r="3.4"/>
+                <text class="mname" x="44" y="55">edge-win-04</text>
+                <text class="mmeta" x="44" y="71">T1059.001 · COMPLETED</text>
+              </g>
+              <g>
+                <rect class="mnode" x="306" y="32" width="126" height="56" rx="12"/>
+                <circle class="mdot-run" cx="418" cy="46" r="3.4"/>
+                <text class="mname" x="320" y="55">corp-lnx-11</text>
+                <text class="mmeta" x="320" y="71">T1021.002 · RUNNING</text>
+              </g>
+              <g>
+                <rect class="mnode" x="30" y="210" width="126" height="56" rx="12"/>
+                <circle class="mdot-sched" cx="142" cy="224" r="3.4"/>
+                <text class="mname" x="44" y="233">edge-win-07</text>
+                <text class="mmeta" x="44" y="249">CLEANUP + ROLLBACK</text>
+              </g>
+              <g>
+                <rect class="mnode import" x="306" y="210" width="126" height="56" rx="12"/>
+                <circle class="mdot-ok" cx="418" cy="224" r="3.4"/>
+                <text class="mname" x="320" y="233">redteam.log</text>
+                <text class="mmeta" x="320" y="249">IMPORT · 14 ENTRIES ✓</text>
+              </g>
+
+              <text class="mcap" x="230" y="302" text-anchor="middle">SIGNED ENVELOPES · DISPATCH LEASES · WATCHDOG RESPAWN</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-row reveal">
+        <div>
+          <p class="eyebrow">03–04 · Evidence &amp; score</p>
+          <h2 class="h2">Verdicts your SIEM can vouch for</h2>
+          <p>After execution, detection workers wait out each tool's ingestion window, then query your stack: Chronicle, SentinelOne, Tanium, auditd, Windows Event Logs, and more. Results are normalized into per-tool verdicts with rule hits, latency, and chain-of-custody checksums attached.</p>
+          <div class="verdicts" style="margin-top:22px">
+            <span class="verdict v-blocked">blocked</span>
+            <span class="verdict v-alerted">alerted</span>
+            <span class="verdict v-logc">logged centrally</span>
+            <span class="verdict v-logl">logged locally</span>
+            <span class="verdict v-missed">missed</span>
+            <span class="verdict v-na">not applicable</span>
+          </div>
+        </div>
+        <div class="feature-art">
+          <div class="panel" role="img" aria-label="Detection timeline: from execution at t equals zero, auditd logs in 4 seconds, SentinelOne alerts in 38 seconds, Chronicle logs centrally in 2 minutes 4 seconds, and Tanium misses for the whole window">
+            <div class="panel-bar"><i></i><i></i><i></i><span class="ttl">Evidence · Detection Timeline</span></div>
+            <div class="tl-axis"><span>t=0 · execute</span><span>+1m</span><span>+2m</span><span>window ▸</span></div>
+            <div class="tl-row">
+              <span class="tl-name">auditd</span>
+              <div class="tl-track"><i class="tl-bar b-vio" style="width:7%"></i><span class="tl-v"><b>LOGGED LOCALLY</b> · 4s</span></div>
+            </div>
+            <div class="tl-row">
+              <span class="tl-name">SentinelOne</span>
+              <div class="tl-track"><i class="tl-bar b-alert" style="width:27%"></i><span class="tl-v"><b>ALERTED</b> · 38s</span></div>
+            </div>
+            <div class="tl-row">
+              <span class="tl-name">Chronicle</span>
+              <div class="tl-track"><i class="tl-bar b-vio" style="width:62%"></i><span class="tl-v"><b>LOGGED CENTRALLY</b> · 2m04s</span></div>
+            </div>
+            <div class="tl-row">
+              <span class="tl-name">Tanium</span>
+              <div class="tl-track miss"><span class="tl-v"><b class="m">MISSED</b> · window elapsed</span></div>
+            </div>
+            <div class="tl-foot"><span>SHA-256 <b>✓</b></span><span>HASH CHAIN <b>✓</b></span><span>RAW REFS STORED <b>✓</b></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-row flip reveal">
+        <div>
+          <p class="eyebrow">05–06 · Ticket &amp; retest</p>
+          <h2 class="h2">Misses become owned work, then proof</h2>
+          <p>A missed detection isn't a row in a spreadsheet. SteinzPurple converts gaps into native tickets with assignments, comments, attachments, and status events, then schedules the retest and compares initial versus retest outcomes side by side.</p>
+          <ul class="check-list">
+            <li>Findings and remediation tasks generated from misses</li>
+            <li>Native ticketing with assignment rules and retest rollups</li>
+            <li>Retest comparisons that show improvement or regression</li>
+            <li>Immutable score snapshots for every assessment</li>
+          </ul>
+        </div>
+        <div class="feature-art">
+          <div class="panel" role="img" aria-label="Ticket 482 lifecycle: initial run missed, gap was assigned and fixed, retest alerted in 52 seconds: gap closed with proof">
+            <div class="panel-bar"><i></i><i></i><i></i><span class="ttl">Ticket #482 · Exfil Detection Gap</span></div>
+            <div class="diff-card before">
+              <span class="dc-tag">INITIAL RUN · T1567</span>
+              <b>MISSED</b>
+              <span class="dc-meta">0 of 3 connectors fired in the detection window</span>
+            </div>
+            <div class="diff-spine">
+              <span class="ds-step"><i></i>assigned → <b>detection-engineering</b> <span class="dim">· auto-rule</span></span>
+              <span class="ds-step"><i></i>fix shipped <span class="dim">· new egress analytics rule</span></span>
+              <span class="ds-step"><i></i>retest queued <span class="dim">· same variant, same host</span></span>
+            </div>
+            <div class="diff-card after">
+              <span class="dc-tag">RETEST · T1567</span>
+              <b>ALERTED <em>· 52s</em></b>
+              <span class="dc-meta">SentinelOne + Chronicle · evidence attached to ticket</span>
+            </div>
+            <div class="diff-delta">MISSED → ALERTED · GAP CLOSED WITH PROOF</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-row reveal">
+        <div>
+          <p class="eyebrow">07 · Report</p>
+          <h2 class="h2">Coverage you can show the board</h2>
+          <p>Generate ATT&amp;CK heatmaps, Navigator layers, benchmark comparisons, and executive summaries, with every number traceable back to stored evidence, every trend backed by immutable snapshots.</p>
+          <ul class="check-list">
+            <li>ATT&amp;CK Navigator layers and coverage heatmaps</li>
+            <li>Benchmark reports and assessment-over-assessment trends</li>
+            <li>Executive summaries built from real outcomes, not estimates</li>
+            <li>Tenant-scoped coverage graphs with views and exports</li>
+          </ul>
+        </div>
+        <div class="feature-art">
+          <div class="panel" role="img" aria-label="ATT&CK coverage matrix by tactic, with 78 percent of techniques covered and 12 more covered than the last assessment">
+            <div class="panel-bar"><i></i><i></i><i></i><span class="ttl">ATT&amp;CK Coverage · Navigator Export</span></div>
+            <div class="mx" aria-hidden="true">
+              <div class="mx-col"><span class="mx-lab">INIT</span><i class="c-ok"></i><i class="c-blue"></i><i class="c-un"></i></div>
+              <div class="mx-col"><span class="mx-lab">EXEC</span><i class="c-ok"></i><i class="c-ok2"></i><i class="c-blue"></i><i class="c-vio"></i></div>
+              <div class="mx-col"><span class="mx-lab">PERS</span><i class="c-vio"></i><i class="c-blue"></i><i class="c-un"></i></div>
+              <div class="mx-col"><span class="mx-lab">PRIV</span><i class="c-miss"></i><i class="c-vio2"></i><i class="c-ok"></i></div>
+              <div class="mx-col"><span class="mx-lab">EVAS</span><i class="c-blue"></i><i class="c-vio"></i><i class="c-vio2"></i><i class="c-un"></i></div>
+              <div class="mx-col"><span class="mx-lab">CRED</span><i class="c-miss"></i><i class="c-blue"></i><i class="c-ok2"></i></div>
+              <div class="mx-col"><span class="mx-lab">DISC</span><i class="c-ok"></i><i class="c-vio"></i><i class="c-blue"></i><i class="c-ok2"></i></div>
+              <div class="mx-col"><span class="mx-lab">LAT</span><i class="c-vio2"></i><i class="c-miss"></i><i class="c-un"></i></div>
+              <div class="mx-col"><span class="mx-lab">EXFIL</span><i class="c-ok"></i><i class="c-blue"></i><i class="c-vio"></i></div>
+            </div>
+            <div class="mx-legend" aria-hidden="true">
+              <span><i class="c-ok"></i>blocked</span>
+              <span><i class="c-blue"></i>alerted</span>
+              <span><i class="c-vio"></i>logged</span>
+              <span><i class="c-miss"></i>missed</span>
+              <span><i class="c-un"></i>untested</span>
+            </div>
+            <div class="mx-foot" aria-hidden="true">
+              <div class="donut">
+                <svg viewBox="0 0 56 56">
+                  <defs>
+                    <linearGradient id="covGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#ff5d5d"/><stop offset=".5" stop-color="#7b5bff"/><stop offset="1" stop-color="#4fa5ff"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="tr" cx="28" cy="28" r="23"/>
+                  <circle class="vl" cx="28" cy="28" r="23" stroke-dasharray="112.7 144.5"/>
+                </svg>
+                <div class="dn"><b>78%</b><span>techniques covered, evidence-backed</span></div>
+              </div>
+              <div class="spark">
+                <svg viewBox="0 0 82 40">
+                  <polyline points="3,33 16,29 29,31 42,23 55,19 68,12 79,8" fill="none" stroke="#5fe0ae" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="79" cy="8" r="3" fill="#5fe0ae"/>
+                </svg>
+                <div class="sp"><b>+12</b><span>vs last assessment snapshot</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ COMPARISON ============ -->
+  <section class="section" id="compare" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Positioning</p>
+        <h2 class="h2">See the full validation workflow</h2>
+        <p class="lede">Adversary-emulation frameworks run the activity. Tracking tools record it. BAS platforms simulate it. SteinzPurple's wedge is different: the closed-loop validation system of record, with evidence, remediation, retest, audit, and reporting in one place.</p>
+      </div>
+      <div class="table-scroll reveal d1">
+        <p class="lede">Illustrative category-level comparison. Individual products and configurations vary; this is not an independently tested vendor benchmark.</p>
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Traditional BAS</th>
+              <th>Tracking tools</th>
+              <th class="steinz-col">SteinzPurple</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Run validation tests</td><td><span class="glyph-yes">✓</span></td><td><span class="glyph-no">-</span> partial</td><td class="steinz-col"><span class="glyph-yes">✓</span></td></tr>
+            <tr><td>Manual / import-first assessments</td><td><span class="glyph-part">◐</span> partial</td><td><span class="glyph-yes">✓</span></td><td class="steinz-col"><span class="glyph-yes">✓</span></td></tr>
+            <tr><td>SIEM/EDR evidence collection</td><td><span class="glyph-part">◐</span> partial</td><td>manual</td><td class="steinz-col"><span class="glyph-yes">✓</span></td></tr>
+            <tr><td>Per-tool outcome scoring</td><td><span class="glyph-part">◐</span> partial</td><td>manual</td><td class="steinz-col"><span class="glyph-yes">✓</span></td></tr>
+            <tr><td>Native remediation tickets</td><td><span class="glyph-part">◐</span> partial</td><td><span class="glyph-part">◐</span> partial</td><td class="steinz-col"><span class="glyph-yes">✓</span></td></tr>
+            <tr><td>Retest proof</td><td><span class="glyph-part">◐</span> partial</td><td>manual</td><td class="steinz-col"><span class="glyph-yes">✓</span></td></tr>
+            <tr><td>Audit &amp; evidence chain</td><td><span class="glyph-part">◐</span> partial</td><td><span class="glyph-part">◐</span> partial</td><td class="steinz-col"><span class="glyph-yes">✓</span></td></tr>
+            <tr><td>Validation program system of record</td><td>mixed</td><td><span class="glyph-part">◐</span> partial</td><td class="steinz-col"><span class="glyph-yes">✓</span></td></tr>
+            <tr><td>ROE, approvals, emergency stop</td><td>mixed</td><td><span class="glyph-part">◐</span> partial</td><td class="steinz-col"><span class="glyph-yes">✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHO IT'S FOR ============ -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Built for</p>
+        <h2 class="h2">Teams that have to prove it</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card reveal"><span class="chip-icon">◎</span><h3 class="h3">Purple-team leads</h3><p>One source of truth for planning, execution, evidence, and closure across every exercise.</p></div>
+        <div class="card reveal d1"><span class="chip-icon">◉</span><h3 class="h3">Detection engineers</h3><p>Per-tool verdicts and latency on every technique, so you know exactly which rule to write next.</p></div>
+        <div class="card reveal d2"><span class="chip-icon">⬡</span><h3 class="h3">SOC engineering</h3><p>Connector-level evidence from Chronicle, SentinelOne, Tanium, auditd, and Windows Event Logs.</p></div>
+        <div class="card reveal"><span class="chip-icon">▲</span><h3 class="h3">Red-team operators</h3><p>Import your execution logs and let the platform handle evidence, scoring, and reporting.</p></div>
+        <div class="card reveal d1"><span class="chip-icon">⛨</span><h3 class="h3">Regulated organizations</h3><p>Governed evidence control, hash-chained audit, and immutable snapshots that hold up to scrutiny.</p></div>
+        <div class="card reveal d2"><span class="chip-icon">∞</span><h3 class="h3">MSSPs</h3><p>Multi-tenant by design: run recurring validation programs across clients with clean separation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEMO WORKFLOW ============ -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="feature-row reveal" style="border-top:0;padding-top:0">
+        <div>
+          <p class="eyebrow">First 30 minutes</p>
+          <h2 class="h2">Your first closed loop</h2>
+          <p>The recommended first run takes one assessment all the way around the loop, and ends with a retest comparison and an executive report you didn't have to build by hand.</p>
+          <p style="margin-top:24px"><a class="btn btn-primary" href="#demo">Run it with us <span class="arrow">→</span></a></p>
+        </div>
+        <div class="feature-art">
+          <div class="panel">
+            <div class="panel-bar"><i></i><i></i><i></i><span class="ttl">Demo · Closed-Loop Path</span></div>
+            <div class="code" aria-label="Demo workflow steps">
+<span class="ln">01</span><span class="kw">load</span>   starter ATT&amp;CK validation pack
+<span class="ln">02</span><span class="kw">create</span> assessment + campaign
+<span class="ln">03</span><span class="kw">run</span>    safe tests <span class="cm">// or import a log</span>
+<span class="ln">04</span><span class="kw">query</span>  SIEM/EDR connectors
+<span class="ln">05</span><span class="kw">review</span> per-tool outcomes
+<span class="ln">06</span><span class="kw">ticket</span> the misses → <span class="fn">owned work</span>
+<span class="ln">07</span><span class="kw">retest</span> the fixes
+<span class="ln">08</span><span class="kw">report</span> heatmap + exec summary ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section" id="demo" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta on-ink reveal">
+        <p class="eyebrow" style="justify-content:center">SteinzPurple</p>
+        <h2 class="h2">Prove your detections work</h2>
+        <p>Walk the loop on a demo tenant or your own stack, from ATT&amp;CK-mapped plan to retest proof.</p>
+        <div class="hero-ctas">
+          <!--email_off--><a class="btn btn-primary" href="mailto:contact@steinzsecurity.com?subject=SteinzPurple%20demo">Book a demo <span class="arrow">→</span></a><!--/email_off-->
+          <a class="btn btn-ghost" href="../steiner/">See Steiner</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+{% include footer.html %}
+
+<script defer src="../../assets/site.js?v=20261028-first-paint"></script>
+</body>
+</html>

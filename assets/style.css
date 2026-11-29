@@ -736,7 +736,7 @@ main.sheet > .section, main.sheet > .section-tight { content-visibility: auto; c
 }
 
 @media (max-width: 720px) {
-  body { font-size: 15.5px; }
+  body { font-size: 16px; }
   .section { padding: 68px 0; }
   /* Keep primary content visible at first paint on mobile. */
   .hero-copy > *, .hero-art { opacity: 1; transform: none; animation: none; }

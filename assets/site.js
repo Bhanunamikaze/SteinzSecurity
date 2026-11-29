@@ -1,6 +1,19 @@
 // SteinzSecurity - shared interactions
 
 (function () {
+  // Local file previews need the index document that a web server serves for a directory.
+  if (location.protocol === 'file:') {
+    const root = new URL('../', document.currentScript.src);
+    document.querySelectorAll('a[href]').forEach((link) => {
+      const href = link.getAttribute('href');
+      const target = href.startsWith('/') ? new URL('.' + href, root) : new URL(href, location.href);
+      if (target.protocol === 'file:' && target.pathname.endsWith('/')) {
+        target.pathname += 'index.html';
+        link.href = target.href;
+      }
+    });
+  }
+
   // ---- Brand variables ---------------------------------------------------
   // Product names are internal working names. To rebrand a product, change
   // its suffix here - every element carrying data-name / data-mark (nav,
@@ -8,7 +21,7 @@
   // Full product name = "Steinz" + suffix. Page <title>/meta stay hardcoded.
   const BRAND = {
     company: 'Steinz Security Private Limited',
-    suffixes: { dast: 'DAST', purple: 'Purple' },
+    suffixes: { dast: 'DAST' },
   };
   document.querySelectorAll('[data-mark]').forEach((el) => {
     const s = BRAND.suffixes[el.getAttribute('data-mark')];
